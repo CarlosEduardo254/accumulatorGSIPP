@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 188" width="680" height="188" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="8.0" x2="215.0" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0,0</text>
+<line x1="298.8" y1="8.0" x2="298.8" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="298.8" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0,5</text>
+<line x1="382.5" y1="8.0" x2="382.5" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="382.5" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1,0</text>
+<line x1="466.2" y1="8.0" x2="466.2" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="466.2" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1,5</text>
+<line x1="550.0" y1="8.0" x2="550.0" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="550.0" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >2,0</text>
+<line x1="215.0" y1="8.0" x2="215.0" y2="144.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="207.0" y="29.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Referência (TCC)</text>
+<line x1="352.4" y1="25.0" x2="543.3" y2="25.0" stroke="#257de0" stroke-width="2"/>
+<line x1="352.4" y1="20.0" x2="352.4" y2="30.0" stroke="#257de0" stroke-width="2"/>
+<line x1="543.3" y1="20.0" x2="543.3" y2="30.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="432.8" cy="25.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Referência (TCC): 1,30% (IC 95%: 0,82 a 1,96%)"/>
+<text x="552.3" y="29.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1,30% (22 de 1.690)</text>
+<text x="207.0" y="63.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada, sem caches (justa)</text>
+<line x1="215.0" y1="59.0" x2="390.9" y2="59.0" stroke="#f47230" stroke-width="2"/>
+<line x1="215.0" y1="54.0" x2="215.0" y2="64.0" stroke="#f47230" stroke-width="2"/>
+<line x1="390.9" y1="54.0" x2="390.9" y2="64.0" stroke="#f47230" stroke-width="2"/>
+<polygon points="210.4,54.4 219.6,54.4 219.6,63.6 210.4,63.6" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Otimizada, sem caches (justa): 0,00% (IC 95%: 0,00 a 1,05%)"/>
+<text x="399.9" y="63.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,00% (0 de 351)</text>
+<text x="207.0" y="97.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<line x1="216.7" y1="93.0" x2="271.9" y2="93.0" stroke="#00b894" stroke-width="2"/>
+<line x1="216.7" y1="88.0" x2="216.7" y2="98.0" stroke="#00b894" stroke-width="2"/>
+<line x1="271.9" y1="88.0" x2="271.9" y2="98.0" stroke="#00b894" stroke-width="2"/>
+<polygon points="230.1,87.0 235.8,97.5 224.3,97.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Otimizada (padrão): 0,09% (IC 95%: 0,01 a 0,34%)"/>
+<text x="280.9" y="97.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,09% (2 de 2.108)</text>
+<text x="207.0" y="131.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<line x1="215.0" y1="127.0" x2="240.1" y2="127.0" stroke="#f2a600" stroke-width="2"/>
+<line x1="215.0" y1="122.0" x2="215.0" y2="132.0" stroke="#f2a600" stroke-width="2"/>
+<line x1="240.1" y1="122.0" x2="240.1" y2="132.0" stroke="#f2a600" stroke-width="2"/>
+<polygon points="215.0,120.5 221.5,127.0 215.0,133.5 208.5,127.0" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-dica="Baseline (só assinatura): 0,00% (IC 95%: 0,00 a 0,15%)"/>
+<text x="249.1" y="131.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,00% (0 de 2.500)</text>
+<text x="382.5" y="179.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Pacotes perdidos no rádio (%), com intervalo de confiança de 95%</text></svg>

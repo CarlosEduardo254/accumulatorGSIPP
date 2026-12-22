@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 464" width="680" height="464" font-family="Arial, Helvetica, sans-serif"><text x="256.0" y="16.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >Referência</text>
+<text x="376.0" y="16.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >Otimizada (justa)</text>
+<text x="496.0" y="16.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >Otimizada</text>
+<text x="616.0" y="16.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >Baseline</text>
+<text x="8.0" y="47.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >B1</text>
+<text x="36.0" y="47.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >legítimo</text>
+<rect x="197.0" y="27" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="B1, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="42.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="55.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >aceito</text>
+<rect x="317.0" y="27" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="B1, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="42.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="55.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >aceito</text>
+<rect x="437.0" y="27" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="B1, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="42.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="55.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >aceito</text>
+<rect x="557.0" y="27" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="B1, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="42.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="55.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >aceito</text>
+<text x="8.0" y="83.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S1</text>
+<text x="36.0" y="83.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness aleatória</text>
+<rect x="197.0" y="63" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S1, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="78.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="91.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="317.0" y="63" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S1, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="78.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="91.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<rect x="437.0" y="63" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S1, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="78.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="91.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<text x="616.0" y="83.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="119.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S2</text>
+<text x="36.0" y="119.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness vazia</text>
+<rect x="197.0" y="99" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S2, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="114.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="127.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="317.0" y="99" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S2, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="114.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="127.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="437.0" y="99" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S2, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="114.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="127.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<text x="616.0" y="119.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="155.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S3</text>
+<text x="36.0" y="155.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness corrompida</text>
+<rect x="197.0" y="135" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S3, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="150.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="163.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="317.0" y="135" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S3, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="150.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="163.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<rect x="437.0" y="135" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S3, Otimizada (padrão): 99 de 99 como esperado; 100 enviados"/>
+<text x="496.0" y="150.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 99/99</text>
+<text x="496.0" y="163.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<text x="616.0" y="155.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="191.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S4</text>
+<text x="36.0" y="191.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >assinatura inválida</text>
+<rect x="197.0" y="171" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S4, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="186.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="199.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V02</text>
+<rect x="317.0" y="171" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S4, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="186.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="199.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V02</text>
+<rect x="437.0" y="171" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S4, Otimizada (padrão): 99 de 99 como esperado; 100 enviados"/>
+<text x="496.0" y="186.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 99/99</text>
+<text x="496.0" y="199.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V02</text>
+<rect x="557.0" y="171" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S4, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="186.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="199.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V02</text>
+<text x="8.0" y="227.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S5</text>
+<text x="36.0" y="227.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness de outro sensor</text>
+<rect x="197.0" y="207" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S5, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="222.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="235.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<rect x="317.0" y="207" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S5, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="222.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="235.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<rect x="437.0" y="207" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S5, Otimizada (padrão): 99 de 99 como esperado; 100 enviados"/>
+<text x="496.0" y="222.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 99/99</text>
+<text x="496.0" y="235.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<text x="616.0" y="227.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="263.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S6</text>
+<text x="36.0" y="263.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness não canônica</text>
+<text x="256.0" y="263.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<rect x="317.0" y="243" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S6, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="258.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="271.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="437.0" y="243" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S6, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="258.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="271.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<text x="616.0" y="263.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="299.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >F5</text>
+<text x="36.0" y="299.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >campo 5 presente</text>
+<text x="256.0" y="299.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="376.0" y="299.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="496.0" y="299.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<rect x="557.0" y="279" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="F5, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="294.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="307.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<text x="8.0" y="335.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >R1</text>
+<text x="36.0" y="335.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >timestamp vencido</text>
+<rect x="197.0" y="315" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R1, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="330.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="343.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V01</text>
+<rect x="317.0" y="315" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R1, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="330.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="343.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V01</text>
+<rect x="437.0" y="315" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R1, Otimizada (padrão): 99 de 99 como esperado; 100 enviados"/>
+<text x="496.0" y="330.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 99/99</text>
+<text x="496.0" y="343.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V01</text>
+<rect x="557.0" y="315" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R1, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="330.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="343.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V01</text>
+<text x="8.0" y="371.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >R2</text>
+<text x="36.0" y="371.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >pacote repetido</text>
+<rect x="197.0" y="351" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R2, Referência (TCC): 200 de 200 como esperado; 200 enviados"/>
+<text x="256.0" y="366.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 200/200</text>
+<text x="256.0" y="379.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >1º aceito, 2º V01b</text>
+<rect x="317.0" y="351" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R2, Otimizada, sem caches (justa): 200 de 200 como esperado; 200 enviados"/>
+<text x="376.0" y="366.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 200/200</text>
+<text x="376.0" y="379.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >1º aceito, 2º V01b</text>
+<rect x="437.0" y="351" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R2, Otimizada (padrão): 198 de 198 como esperado; 200 enviados"/>
+<text x="496.0" y="366.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 198/198</text>
+<text x="496.0" y="379.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >1º aceito, 2º V01b</text>
+<rect x="557.0" y="351" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R2, Baseline (só assinatura): 200 de 200 como esperado; 200 enviados"/>
+<text x="616.0" y="366.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 200/200</text>
+<text x="616.0" y="379.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >1º aceito, 2º V01b</text>
+<text x="8.0" y="407.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >D1</text>
+<text x="36.0" y="407.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >malformado</text>
+<rect x="197.0" y="387" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D1, Referência (TCC): 4 de 4 como esperado; 4 enviados"/>
+<text x="256.0" y="402.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 4/4</text>
+<text x="256.0" y="415.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="317.0" y="387" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D1, Otimizada, sem caches (justa): 4 de 4 como esperado; 4 enviados"/>
+<text x="376.0" y="402.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 4/4</text>
+<text x="376.0" y="415.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="437.0" y="387" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D1, Otimizada (padrão): 4 de 4 como esperado; 4 enviados"/>
+<text x="496.0" y="402.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 4/4</text>
+<text x="496.0" y="415.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="557.0" y="387" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D1, Baseline (só assinatura): 4 de 4 como esperado; 4 enviados"/>
+<text x="616.0" y="402.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 4/4</text>
+<text x="616.0" y="415.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<text x="8.0" y="443.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >D2</text>
+<text x="36.0" y="443.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >rajada de lixo</text>
+<rect x="197.0" y="423" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D2, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="438.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="451.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="317.0" y="423" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D2, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="438.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="451.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="437.0" y="423" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D2, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="438.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="451.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="557.0" y="423" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D2, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="438.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="451.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text></svg>

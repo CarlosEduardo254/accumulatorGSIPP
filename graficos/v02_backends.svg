@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" width="680" height="210" font-family="Arial, Helvetica, sans-serif"><line x1="165.0" y1="6.0" x2="165.0" y2="166.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="165.0" y="182.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="293.3" y1="6.0" x2="293.3" y2="166.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="293.3" y="182.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >2</text>
+<line x1="421.7" y1="6.0" x2="421.7" y2="166.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="421.7" y="182.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >4</text>
+<line x1="550.0" y1="6.0" x2="550.0" y2="166.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="550.0" y="182.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >6</text>
+<line x1="165.0" y1="6.0" x2="165.0" y2="166.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="357.5" y="201.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Mediana do tempo da V02 (ms)</text>
+<text x="8.0" y="21.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Carga contínua</text>
+<text x="157.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >rsa</text>
+<path d="M165.0,33.0h133.3q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-133.3z" fill="#8a8a8a" data-dica="Carga contínua, rsa: mediana 2,139 ms, n = 500"/>
+<text x="309.3" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >2,14 ms</text>
+<text x="157.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >ring</text>
+<path d="M165.0,57.0h12.4q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-12.4z" fill="#00b894" data-dica="Carga contínua, ring: mediana 0,256 ms, n = 500"/>
+<text x="188.4" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,26 ms (8,4× mais rápido)</text>
+<text x="8.0" y="101.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Um pacote por segundo</text>
+<text x="157.0" y="125.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >rsa</text>
+<path d="M165.0,113.0h322.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-322.7z" fill="#8a8a8a" data-dica="Um pacote por segundo, rsa: mediana 5,092 ms, n = 30"/>
+<text x="498.7" y="125.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >5,09 ms</text>
+<text x="157.0" y="149.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >ring</text>
+<path d="M165.0,137.0h36.1q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-36.1z" fill="#00b894" data-dica="Um pacote por segundo, ring: mediana 0,625 ms, n = 30"/>
+<text x="212.1" y="149.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,63 ms (8,2× mais rápido)</text></svg>

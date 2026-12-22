@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 154" width="680" height="154" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="6.0" x2="215.0" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="346.7" y1="6.0" x2="346.7" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="346.7" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1</text>
+<line x1="478.3" y1="6.0" x2="478.3" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="478.3" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >2</text>
+<line x1="610.0" y1="6.0" x2="610.0" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="610.0" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >3</text>
+<line x1="215.0" y1="6.0" x2="215.0" y2="110.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="412.5" y="145.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Δt médio entre o envio e a chegada (s)</text>
+<text x="207.0" y="21.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Referência (TCC)</text>
+<path d="M215.0,9.0h339.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-339.7z" fill="#257de0" data-dica="Referência (TCC): 2,61 s"/>
+<text x="565.7" y="21.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >2,61 s</text>
+<text x="207.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada, sem caches (justa)</text>
+<path d="M215.0,33.0h189.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-189.5z" fill="#f47230" data-dica="Otimizada, sem caches (justa): 1,47 s"/>
+<text x="415.5" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1,47 s</text>
+<text x="207.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<path d="M215.0,57.0h177.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-177.7z" fill="#00b894" data-dica="Otimizada (padrão): 1,38 s"/>
+<text x="403.7" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1,38 s</text>
+<text x="207.0" y="93.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<path d="M215.0,81.0h102.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-102.7z" fill="#f2a600" data-dica="Baseline (só assinatura): 0,81 s"/>
+<text x="328.7" y="93.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,81 s</text></svg>
