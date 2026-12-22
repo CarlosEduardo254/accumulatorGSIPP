@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" font-family="Arial, Helvetica, sans-serif"><rect x="8" y="4" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="26.0" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >aceito, como esperado</text>
+<rect x="182.6" y="4" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="200.6" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >rejeitado na V03, como esperado</text>
+<line x1="255.0" y1="34.0" x2="255.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="255.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="318.0" y1="34.0" x2="318.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="318.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >2</text>
+<line x1="381.0" y1="34.0" x2="381.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >4</text>
+<line x1="444.0" y1="34.0" x2="444.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="444.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >6</text>
+<line x1="507.0" y1="34.0" x2="507.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="507.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >8</text>
+<line x1="570.0" y1="34.0" x2="570.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="570.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<line x1="255.0" y1="34.0" x2="255.0" y2="386.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="412.5" y="421.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Tempo médio de verificação (ms); entre parênteses, pacotes com o veredito esperado</text>
+<text x="8.0" y="49.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Sensores virtuais</text>
+<text x="247.0" y="73.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A1: ESP-42 legítimo</text>
+<path d="M255.0,61.0h22.8q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-22.8z" fill="#257de0" data-dica="ESP-42 legítimo em A1: 50 de 50 aceitos"/>
+<text x="288.8" y="73.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,85 ms (50/50)</text>
+<text x="247.0" y="97.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A1: ESP-02 legítimo</text>
+<path d="M255.0,85.0h22.8q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-22.8z" fill="#257de0" data-dica="ESP-02 legítimo em A1: 50 de 50 aceitos"/>
+<text x="288.8" y="97.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,85 ms (50/50)</text>
+<text x="247.0" y="121.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A2: ESP-42 revogado, witness antiga</text>
+<path d="M255.0,109.0h239.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-239.5z" fill="#f47230" data-dica="ESP-42 revogado, witness antiga em A2: 50 de 50 rejeitados na V03"/>
+<text x="505.5" y="121.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >7,73 ms (50/50)</text>
+<text x="247.0" y="145.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A2: ESP-02, witness desatualizada</text>
+<path d="M255.0,133.0h237.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-237.6z" fill="#f47230" data-dica="ESP-02, witness desatualizada em A2: 50 de 50 rejeitados na V03"/>
+<text x="503.6" y="145.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >7,67 ms (50/50)</text>
+<text x="247.0" y="169.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A2: ESP-02, witness atualizada</text>
+<path d="M255.0,157.0h20.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-20.6z" fill="#257de0" data-dica="ESP-02, witness atualizada em A2: 50 de 50 aceitos"/>
+<text x="286.6" y="169.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,78 ms (50/50)</text>
+<text x="247.0" y="193.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-99, sensor novo</text>
+<path d="M255.0,181.0h20.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-20.6z" fill="#257de0" data-dica="ESP-99, sensor novo em A3: 50 de 50 aceitos"/>
+<text x="286.6" y="193.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,78 ms (50/50)</text>
+<text x="247.0" y="217.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-02, witness atualizada</text>
+<path d="M255.0,205.0h21.8q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-21.8z" fill="#257de0" data-dica="ESP-02, witness atualizada em A3: 50 de 50 aceitos"/>
+<text x="287.8" y="217.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,82 ms (50/50)</text>
+<text x="247.0" y="241.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-02, witness desatualizada</text>
+<path d="M255.0,229.0h236.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-236.0z" fill="#f47230" data-dica="ESP-02, witness desatualizada em A3: 50 de 50 rejeitados na V03"/>
+<text x="502.0" y="241.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >7,62 ms (50/50)</text>
+<text x="247.0" y="265.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-42 revogado</text>
+<path d="M255.0,253.0h256.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-256.5z" fill="#f47230" data-dica="ESP-42 revogado em A3: 50 de 50 rejeitados na V03"/>
+<text x="522.5" y="265.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >8,27 ms (50/50)</text>
+<text x="8.0" y="297.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >ESP32 físico</text>
+<text x="247.0" y="321.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A1: ESP-42 legítimo</text>
+<path d="M255.0,309.0h25.9q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-25.9z" fill="#257de0" data-dica="ESP-42 legítimo em A1: 56 de 56 aceitos"/>
+<text x="291.9" y="321.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,95 ms (56/56)</text>
+<text x="247.0" y="345.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A2: ESP-42 revogado</text>
+<path d="M255.0,333.0h309.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-309.7z" fill="#f47230" data-dica="ESP-42 revogado em A2: 55 de 55 rejeitados na V03"/>
+<text x="575.7" y="345.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >9,96 ms (55/55)</text>
+<text x="247.0" y="369.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-99, sensor novo</text>
+<path d="M255.0,357.0h25.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-25.0z" fill="#257de0" data-dica="ESP-99, sensor novo em A3: 55 de 55 aceitos"/>
+<text x="291.0" y="369.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,92 ms (55/55)</text></svg>

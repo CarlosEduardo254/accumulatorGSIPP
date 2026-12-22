@@ -1,0 +1,601 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Gráficos das medições</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f5f3;color:#191919;font:16px/1.55 Arial,Helvetica,sans-serif}
+main{max-width:780px;margin:0 auto;padding:40px 20px 80px}h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:0 0 6px}
+p{margin:0 0 14px}.sub{color:#595959}h3{font-size:14px;color:#595959;margin:44px 0 12px}nav{margin:20px 0 0}nav a{color:#1757ac;margin-right:14px;display:inline-block}
+figure{margin:0 0 22px;background:#fff;border-radius:8px;padding:24px 24px 16px}figure .r{overflow-x:auto}svg{max-width:100%;height:auto;display:block}
+[data-dica]:hover{opacity:.8}details{margin-top:12px;font-size:13px}summary{cursor:pointer;color:#595959}.t{overflow-x:auto}table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+td,th{padding:4px 10px 4px 0;text-align:left;border-bottom:1px solid #e6e6e6;white-space:nowrap}.arq{font-size:13px;color:#595959;margin:12px 0 0}.arq a{color:#1757ac}
+#d{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:13px;padding:6px 10px;border-radius:5px;max-width:320px;display:none}
+</style><main><h1>Gráficos das medições</h1><p class=sub>ESP32, rádio E49 e Raspberry Pi 3B+. Passe o mouse sobre um gráfico para ver o valor exato.</p><nav><a href="#s0">Rádio, do ESP32 ao Pi</a><a href="#s1">Efeito de cada otimização</a><a href="#s2">Segurança</a><a href="#s3">Escala</a></nav><h3 id="s0">Rádio, do ESP32 ao Pi</h3>
+<figure><h2>Tempo de verificação no Pi, pelo rádio</h2><p>A otimizada fica quase igual à baseline, que não tem o acumulador. A “justa” usa as mesmas condições da referência: V02 com o crate rsa, sem caches e 1 worker.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 154" width="680" height="154" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="6.0" x2="215.0" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="313.8" y1="6.0" x2="313.8" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="313.8" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<line x1="412.5" y1="6.0" x2="412.5" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="412.5" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >20</text>
+<line x1="511.2" y1="6.0" x2="511.2" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="511.2" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >30</text>
+<line x1="610.0" y1="6.0" x2="610.0" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="610.0" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >40</text>
+<line x1="215.0" y1="6.0" x2="215.0" y2="110.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="412.5" y="145.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Tempo médio de verificação por pacote (ms)</text>
+<text x="207.0" y="21.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Referência (TCC)</text>
+<path d="M215.0,9.0h341.4q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-341.4z" fill="#257de0" data-dica="Referência (TCC): média 34,98 ms, p95 37,74 ms, n = 1668"/>
+<text x="567.4" y="21.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >34,98 ms</text>
+<text x="207.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada, sem caches (justa)</text>
+<path d="M215.0,33.0h209.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-209.0z" fill="#f47230" data-dica="Otimizada, sem caches (justa): média 21,57 ms, p95 21,87 ms, n = 351"/>
+<text x="435.0" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >21,57 ms</text>
+<text x="207.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<path d="M215.0,57.0h3.4q3.4,0 3.4,3.4v10.3q0,3.4 -3.4,3.4h-3.4z" fill="#00b894" data-dica="Otimizada (padrão): média 0,68 ms, p95 0,71 ms, n = 2106"/>
+<text x="228.7" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,68 ms</text>
+<text x="207.0" y="93.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<path d="M215.0,81.0h3.3q3.3,0 3.3,3.3v10.5q0,3.3 -3.3,3.3h-3.3z" fill="#f2a600" data-dica="Baseline (só assinatura): média 0,66 ms, p95 0,71 ms, n = 2500"/>
+<text x="228.5" y="93.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,66 ms</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Sessão</th><th>n</th><th>Média (ms)</th><th>Mediana (ms)</th><th>DP (ms)</th><th>p95 (ms)</th><th>Mínimo (ms)</th><th>RAM média (MB)</th><th>RAM máx. (MB)</th></tr><tr><td>Referência</td><td>longa</td><td>1668</td><td>34.98</td><td>34.24</td><td>3.00</td><td>37.74</td><td>16.09</td><td>2.79</td><td>2.79</td></tr><tr><td>Otimizada</td><td>justa</td><td>351</td><td>21.57</td><td>21.79</td><td>0.44</td><td>21.87</td><td>19.13</td><td>2.91</td><td>2.91</td></tr><tr><td>Otimizada</td><td>longa</td><td>2106</td><td>0.68</td><td>0.67</td><td>0.15</td><td>0.71</td><td>0.30</td><td>2.98</td><td>2.98</td></tr><tr><td>Baseline</td><td>curta</td><td>2500</td><td>0.66</td><td>0.67</td><td>0.05</td><td>0.71</td><td>0.30</td><td>2.52</td><td>2.52</td></tr></table></div></details><p class=arq><a href="verificacao_radio.svg">SVG</a> · <a href="verificacao_radio.pdf">PDF</a></p></figure>
+<figure><h2>Onde o tempo de verificação é gasto</h2><p>Sem caches, a V03 responde por cerca de três quartos do tempo. Com o cache, ela cai para menos de 0,01 ms e quase não aparece. A versão de referência não registra o tempo de cada etapa.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" width="680" height="160" font-family="Arial, Helvetica, sans-serif"><rect x="8" y="4" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="26.0" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >V02: assinatura</text>
+<rect x="143.0" y="4" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="161.0" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >V03: acumulador</text>
+<line x1="215.0" y1="34.0" x2="215.0" y2="116.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="132.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="290.0" y1="34.0" x2="290.0" y2="116.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="290.0" y="132.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >5</text>
+<line x1="365.0" y1="34.0" x2="365.0" y2="116.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="365.0" y="132.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<line x1="440.0" y1="34.0" x2="440.0" y2="116.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="440.0" y="132.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >15</text>
+<line x1="515.0" y1="34.0" x2="515.0" y2="116.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="515.0" y="132.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >20</text>
+<line x1="590.0" y1="34.0" x2="590.0" y2="116.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="590.0" y="132.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >25</text>
+<line x1="215.0" y1="34.0" x2="215.0" y2="116.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="207.0" y="51.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada, sem caches (justa)</text>
+<path d="M215.0,38.0h76.5q0.0,0 0.0,0.0v17.0q0,0.0 0.0,0.0h-76.5z" fill="#257de0" data-dica="Otimizada, sem caches (justa), V02: 5,101 ms"/>
+<path d="M293.5,38.0h240.8q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-240.8z" fill="#f47230" data-dica="Otimizada, sem caches (justa), V03: 16,453 ms"/>
+<text x="545.3" y="51.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >5,10 + 16,45</text>
+<text x="207.0" y="77.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<path d="M215.0,64.0h5.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-5.7z" fill="#257de0" data-dica="Otimizada (padrão), V02: 0,646 ms"/>
+<text x="231.8" y="77.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,65 + 0,007</text>
+<text x="207.0" y="103.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<path d="M215.0,90.0h5.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-5.5z" fill="#257de0" data-dica="Baseline (só assinatura), V02: 0,634 ms"/>
+<text x="231.5" y="103.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,63</text>
+<text x="402.5" y="151.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Tempo médio por pacote (ms)</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Transporte</th><th>Sessão</th><th>Etapa</th><th>Backend</th><th>n</th><th>Média (ms)</th><th>Mediana (ms)</th><th>p95 (ms)</th><th>Mínimo (ms)</th></tr><tr><td>Otimizada</td><td>radio</td><td>justa</td><td>V02</td><td>rsa</td><td>351</td><td>5.101</td><td>5.097</td><td>5.128</td><td>4.828</td></tr><tr><td>Otimizada</td><td>radio</td><td>justa</td><td>V03 a frio</td><td></td><td>351</td><td>16.453</td><td>16.671</td><td>16.715</td><td>14.266</td></tr><tr><td>Otimizada</td><td>radio</td><td>longa</td><td>V02</td><td>ring</td><td>2106</td><td>0.646</td><td>0.642</td><td>0.683</td><td>0.284</td></tr><tr><td>Otimizada</td><td>radio</td><td>longa</td><td>V03 a frio</td><td></td><td>1</td><td>7.129</td><td>7.129</td><td>7.129</td><td>7.129</td></tr><tr><td>Otimizada</td><td>radio</td><td>longa</td><td>V03 a quente</td><td></td><td>2105</td><td>0.004</td><td>0.004</td><td>0.005</td><td>0.003</td></tr><tr><td>Baseline</td><td>radio</td><td>curta</td><td>V02</td><td>ring</td><td>2500</td><td>0.634</td><td>0.643</td><td>0.685</td><td>0.285</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-1</td><td>V02</td><td>ring</td><td>100</td><td>0.608</td><td>0.622</td><td>0.666</td><td>0.266</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-1</td><td>V03 a frio</td><td></td><td>1</td><td>7.165</td><td>7.165</td><td>7.165</td><td>7.165</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-1</td><td>V03 a quente</td><td></td><td>99</td><td>0.003</td><td>0.003</td><td>0.004</td><td>0.001</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-2</td><td>V02</td><td>ring</td><td>100</td><td>0.616</td><td>0.622</td><td>0.670</td><td>0.289</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-2</td><td>V03 a frio</td><td></td><td>1</td><td>7.128</td><td>7.128</td><td>7.128</td><td>7.128</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-2</td><td>V03 a quente</td><td></td><td>99</td><td>0.004</td><td>0.003</td><td>0.004</td><td>0.002</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-3</td><td>V02</td><td>ring</td><td>100</td><td>0.609</td><td>0.623</td><td>0.669</td><td>0.271</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-3</td><td>V03 a frio</td><td></td><td>1</td><td>7.160</td><td>7.160</td><td>7.160</td><td>7.160</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-3</td><td>V03 a quente</td><td></td><td>99</td><td>0.003</td><td>0.003</td><td>0.004</td><td>0.001</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-justa-1</td><td>V02</td><td>rsa</td><td>100</td><td>4.579</td><td>4.418</td><td>5.100</td><td>2.226</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-justa-1</td><td>V03 a frio</td><td></td><td>100</td><td>15.277</td><td>15.370</td><td>16.668</td><td>7.117</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-justa-2</td><td>V02</td><td>rsa</td><td>100</td><td>4.475</td><td>4.369</td><td>5.098</td><td>2.152</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-justa-2</td><td>V03 a frio</td><td></td><td>100</td><td>15.232</td><td>15.791</td><td>16.707</td><td>7.094</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-justa-3</td><td>V02</td><td>rsa</td><td>100</td><td>4.499</td><td>4.372</td><td>5.094</td><td>2.154</td></tr><tr><td>Otimizada</td><td>udp</td><td>b1-justa-3</td><td>V03 a frio</td><td></td><td>100</td><td>15.232</td><td>15.944</td><td>16.671</td><td>7.102</td></tr><tr><td>Baseline</td><td>udp</td><td>b1-1</td><td>V02</td><td>ring</td><td>100</td><td>0.620</td><td>0.621</td><td>0.672</td><td>0.303</td></tr><tr><td>Baseline</td><td>udp</td><td>b1-2</td><td>V02</td><td>ring</td><td>100</td><td>0.610</td><td>0.621</td><td>0.671</td><td>0.277</td></tr><tr><td>Baseline</td><td>udp</td><td>b1-3</td><td>V02</td><td>ring</td><td>100</td><td>0.618</td><td>0.621</td><td>0.660</td><td>0.291</td></tr></table></div></details><p class=arq><a href="etapas_radio.svg">SVG</a> · <a href="etapas_radio.pdf">PDF</a></p></figure>
+<figure><h2>Tamanho do pacote no rádio</h2><p>O novo formato, sem a PoE, reduz o pacote em 60% e de 7 para 2 quadros. O acumulador ainda custa 260 bytes a mais que a baseline.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 130" width="680" height="130" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="6.0" x2="215.0" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="330.0" y1="6.0" x2="330.0" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="330.0" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >500</text>
+<line x1="445.0" y1="6.0" x2="445.0" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="445.0" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1.000</text>
+<line x1="560.0" y1="6.0" x2="560.0" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="560.0" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1.500</text>
+<line x1="215.0" y1="6.0" x2="215.0" y2="86.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="387.5" y="121.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Tamanho do pacote (bytes)</text>
+<text x="207.0" y="21.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Referência (TCC)</text>
+<path d="M215.0,9.0h307.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-307.0z" fill="#257de0" data-dica="Referência (TCC): 1.352 B em 7 quadro(s)"/>
+<text x="533.0" y="21.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1.352 B, 7 quadros</text>
+<text x="207.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<path d="M215.0,33.0h120.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-120.0z" fill="#00b894" data-dica="Otimizada (padrão): 539 B em 2 quadro(s)"/>
+<text x="346.0" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >539 B, 2 quadros</text>
+<text x="207.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<path d="M215.0,57.0h60.2q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-60.2z" fill="#f2a600" data-dica="Baseline (só assinatura): 279 B em 1 quadro(s)"/>
+<text x="286.2" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >279 B, 1 quadro</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Sessão</th><th>Pacote (B)</th><th>Quadros</th><th>Período (s)</th><th>Δt (s)</th><th>Remont. incompletas</th><th>Erros COBS</th><th>Erros CRC</th><th>Erros de formato</th></tr><tr><td>Referência</td><td>longa</td><td>1352</td><td>7</td><td>6.39</td><td>2.61</td><td>22</td><td>22</td><td>0</td><td>0</td></tr><tr><td>Otimizada</td><td>justa</td><td>539</td><td>2</td><td>5.12</td><td>1.47</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Otimizada</td><td>longa</td><td>539</td><td>2</td><td>5.12</td><td>1.38</td><td>2</td><td>4</td><td>0</td><td>0</td></tr><tr><td>Baseline</td><td>curta</td><td>279</td><td>1</td><td>4.32</td><td>0.81</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div></details><p class=arq><a href="tamanho_pacote.svg">SVG</a> · <a href="tamanho_pacote.pdf">PDF</a></p></figure>
+<figure><h2>Atraso do pacote pelo rádio</h2><p>O atraso acompanha o tamanho do pacote: menos quadros, menos tempo no ar. O timestamp do ESP32 tem resolução de 1 s, então vale comparar as médias, e não pacotes isolados.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 154" width="680" height="154" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="6.0" x2="215.0" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="346.7" y1="6.0" x2="346.7" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="346.7" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1</text>
+<line x1="478.3" y1="6.0" x2="478.3" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="478.3" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >2</text>
+<line x1="610.0" y1="6.0" x2="610.0" y2="110.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="610.0" y="126.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >3</text>
+<line x1="215.0" y1="6.0" x2="215.0" y2="110.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="412.5" y="145.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Δt médio entre o envio e a chegada (s)</text>
+<text x="207.0" y="21.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Referência (TCC)</text>
+<path d="M215.0,9.0h339.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-339.7z" fill="#257de0" data-dica="Referência (TCC): 2,61 s"/>
+<text x="565.7" y="21.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >2,61 s</text>
+<text x="207.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada, sem caches (justa)</text>
+<path d="M215.0,33.0h189.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-189.5z" fill="#f47230" data-dica="Otimizada, sem caches (justa): 1,47 s"/>
+<text x="415.5" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1,47 s</text>
+<text x="207.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<path d="M215.0,57.0h177.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-177.7z" fill="#00b894" data-dica="Otimizada (padrão): 1,38 s"/>
+<text x="403.7" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1,38 s</text>
+<text x="207.0" y="93.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<path d="M215.0,81.0h102.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-102.7z" fill="#f2a600" data-dica="Baseline (só assinatura): 0,81 s"/>
+<text x="328.7" y="93.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,81 s</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Sessão</th><th>Pacote (B)</th><th>Quadros</th><th>Período (s)</th><th>Δt (s)</th><th>Remont. incompletas</th><th>Erros COBS</th><th>Erros CRC</th><th>Erros de formato</th></tr><tr><td>Referência</td><td>longa</td><td>1352</td><td>7</td><td>6.39</td><td>2.61</td><td>22</td><td>22</td><td>0</td><td>0</td></tr><tr><td>Otimizada</td><td>justa</td><td>539</td><td>2</td><td>5.12</td><td>1.47</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Otimizada</td><td>longa</td><td>539</td><td>2</td><td>5.12</td><td>1.38</td><td>2</td><td>4</td><td>0</td><td>0</td></tr><tr><td>Baseline</td><td>curta</td><td>279</td><td>1</td><td>4.32</td><td>0.81</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div></details><p class=arq><a href="atraso_radio.svg">SVG</a> · <a href="atraso_radio.pdf">PDF</a></p></figure>
+<figure><h2>Perda de pacotes no rádio</h2><p>A referência perdeu mais, e o intervalo dela não encosta no da otimizada nem no da baseline de 3 h. O intervalo da “justa” é largo porque a sessão durou só 30 min. Ele supõe perdas independentes, e as da referência foram periódicas (veja o gráfico seguinte).</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 188" width="680" height="188" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="8.0" x2="215.0" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0,0</text>
+<line x1="298.8" y1="8.0" x2="298.8" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="298.8" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0,5</text>
+<line x1="382.5" y1="8.0" x2="382.5" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="382.5" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1,0</text>
+<line x1="466.2" y1="8.0" x2="466.2" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="466.2" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1,5</text>
+<line x1="550.0" y1="8.0" x2="550.0" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="550.0" y="160.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >2,0</text>
+<line x1="215.0" y1="8.0" x2="215.0" y2="144.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="207.0" y="29.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Referência (TCC)</text>
+<line x1="352.4" y1="25.0" x2="543.3" y2="25.0" stroke="#257de0" stroke-width="2"/>
+<line x1="352.4" y1="20.0" x2="352.4" y2="30.0" stroke="#257de0" stroke-width="2"/>
+<line x1="543.3" y1="20.0" x2="543.3" y2="30.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="432.8" cy="25.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Referência (TCC): 1,30% (IC 95%: 0,82 a 1,96%)"/>
+<text x="552.3" y="29.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1,30% (22 de 1.690)</text>
+<text x="207.0" y="63.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada, sem caches (justa)</text>
+<line x1="215.0" y1="59.0" x2="390.9" y2="59.0" stroke="#f47230" stroke-width="2"/>
+<line x1="215.0" y1="54.0" x2="215.0" y2="64.0" stroke="#f47230" stroke-width="2"/>
+<line x1="390.9" y1="54.0" x2="390.9" y2="64.0" stroke="#f47230" stroke-width="2"/>
+<polygon points="210.4,54.4 219.6,54.4 219.6,63.6 210.4,63.6" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Otimizada, sem caches (justa): 0,00% (IC 95%: 0,00 a 1,05%)"/>
+<text x="399.9" y="63.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,00% (0 de 351)</text>
+<text x="207.0" y="97.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<line x1="216.7" y1="93.0" x2="271.9" y2="93.0" stroke="#00b894" stroke-width="2"/>
+<line x1="216.7" y1="88.0" x2="216.7" y2="98.0" stroke="#00b894" stroke-width="2"/>
+<line x1="271.9" y1="88.0" x2="271.9" y2="98.0" stroke="#00b894" stroke-width="2"/>
+<polygon points="230.1,87.0 235.8,97.5 224.3,97.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Otimizada (padrão): 0,09% (IC 95%: 0,01 a 0,34%)"/>
+<text x="280.9" y="97.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,09% (2 de 2.108)</text>
+<text x="207.0" y="131.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<line x1="215.0" y1="127.0" x2="240.1" y2="127.0" stroke="#f2a600" stroke-width="2"/>
+<line x1="215.0" y1="122.0" x2="215.0" y2="132.0" stroke="#f2a600" stroke-width="2"/>
+<line x1="240.1" y1="122.0" x2="240.1" y2="132.0" stroke="#f2a600" stroke-width="2"/>
+<polygon points="215.0,120.5 221.5,127.0 215.0,133.5 208.5,127.0" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-dica="Baseline (só assinatura): 0,00% (IC 95%: 0,00 a 0,15%)"/>
+<text x="249.1" y="131.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,00% (0 de 2.500)</text>
+<text x="382.5" y="179.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Pacotes perdidos no rádio (%), com intervalo de confiança de 95%</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Sessão</th><th>Início</th><th>Duração (min)</th><th>Aceitos</th><th>Rejeitados</th><th>Perdidos</th><th>Enviados</th><th>PER (%)</th><th>IC95 inf.</th><th>IC95 sup.</th></tr><tr><td>Referência</td><td>longa</td><td>21/12 17:58</td><td>180</td><td>1668</td><td>0</td><td>22</td><td>1690</td><td>1.30</td><td>0.82</td><td>1.96</td></tr><tr><td>Otimizada</td><td>justa</td><td>20/12 21:19</td><td>30</td><td>351</td><td>0</td><td>0</td><td>351</td><td>0.00</td><td>0.00</td><td>1.05</td></tr><tr><td>Otimizada</td><td>longa</td><td>20/12 18:19</td><td>180</td><td>2106</td><td>0</td><td>2</td><td>2108</td><td>0.09</td><td>0.01</td><td>0.34</td></tr><tr><td>Baseline</td><td>curta</td><td>21/12 21:35</td><td>180</td><td>2500</td><td>0</td><td>0</td><td>2500</td><td>0.00</td><td>0.00</td><td>0.15</td></tr></table></div></details><p class=arq><a href="perda_radio.svg">SVG</a> · <a href="perda_radio.pdf">PDF</a></p></figure>
+<figure><h2>Quando a referência perde pacotes</h2><p>19 das 22 perdas caem no mesmo minuto de um ciclo de 5 min. Isso aponta para uma causa periódica, ainda não identificada. Nas outras versões houve no máximo 2 perdas, e por isso não há gráfico.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 178" width="680" height="178" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="6.0" x2="215.0" y2="134.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="150.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="313.8" y1="6.0" x2="313.8" y2="134.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="313.8" y="150.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >5</text>
+<line x1="412.5" y1="6.0" x2="412.5" y2="134.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="412.5" y="150.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<line x1="511.2" y1="6.0" x2="511.2" y2="134.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="511.2" y="150.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >15</text>
+<line x1="610.0" y1="6.0" x2="610.0" y2="134.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="610.0" y="150.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >20</text>
+<line x1="215.0" y1="6.0" x2="215.0" y2="134.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="412.5" y="169.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Perdas da referência em 3 h, pela posição num ciclo de 5 min</text>
+<text x="207.0" y="21.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >minuto 1 de 5</text>
+<path d="M215.0,9.0h15.8q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-15.8z" fill="#257de0" data-dica="minuto 1: 1 de 22 perdas"/>
+<text x="241.8" y="21.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1</text>
+<text x="207.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >minuto 2 de 5</text>
+<path d="M215.0,33.0h35.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-35.5z" fill="#257de0" data-dica="minuto 2: 2 de 22 perdas"/>
+<text x="261.5" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >2</text>
+<text x="207.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >minuto 3 de 5</text>
+<path d="M215.0,57.0h371.2q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-371.2z" fill="#257de0" data-dica="minuto 3: 19 de 22 perdas"/>
+<text x="597.2" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >19</text>
+<text x="207.0" y="93.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >minuto 4 de 5</text>
+<text x="222.0" y="93.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0</text>
+<text x="207.0" y="117.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >minuto 5 de 5</text>
+<text x="222.0" y="117.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Sessão</th><th>Perdas</th><th>min 0</th><th>min 1</th><th>min 2</th><th>min 3</th><th>min 4</th><th>Concentração</th><th>p (Rayleigh)</th></tr><tr><td>Referência</td><td>longa</td><td>22</td><td>1</td><td>2</td><td>19</td><td>0</td><td>0</td><td>0.92</td><td>&lt;0.0001</td></tr><tr><td>Otimizada</td><td>justa</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td><td></td></tr><tr><td>Otimizada</td><td>longa</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td><td></td></tr><tr><td>Baseline</td><td>curta</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td><td></td></tr></table></div></details><p class=arq><a href="perdas_ciclo.svg">SVG</a> · <a href="perdas_ciclo.pdf">PDF</a></p></figure>
+<figure><h2>Processamento no ESP32</h2><p>As três versões custam o mesmo ao sensor: a witness já vem pronta. Só entram as sessões de rádio.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 130" width="680" height="130" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="6.0" x2="215.0" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="313.8" y1="6.0" x2="313.8" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="313.8" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >50</text>
+<line x1="412.5" y1="6.0" x2="412.5" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="412.5" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >100</text>
+<line x1="511.2" y1="6.0" x2="511.2" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="511.2" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >150</text>
+<line x1="610.0" y1="6.0" x2="610.0" y2="86.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="610.0" y="102.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >200</text>
+<line x1="215.0" y1="6.0" x2="215.0" y2="86.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="412.5" y="121.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Tempo médio de processamento por pacote no ESP32 (ms)</text>
+<text x="207.0" y="21.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Referência (TCC)</text>
+<path d="M215.0,9.0h353.1q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-353.1z" fill="#257de0" data-dica="Referência: média 180,8 ms, 2.047 pacotes"/>
+<text x="579.1" y="21.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >180,8 ms</text>
+<text x="207.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<path d="M215.0,33.0h352.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-352.5z" fill="#00b894" data-dica="Otimizada: média 180,5 ms, 7.166 pacotes"/>
+<text x="578.5" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >180,5 ms</text>
+<text x="207.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<path d="M215.0,57.0h352.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-352.7z" fill="#f2a600" data-dica="Baseline: média 180,6 ms, 3.080 pacotes"/>
+<text x="578.7" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >180,6 ms</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Log</th><th>Enviados</th><th>Abortados</th><th>Reinícios</th><th>Pacote (B)</th><th>Média (ms)</th><th>Mediana (ms)</th><th>p95 (ms)</th></tr><tr><td>Referência</td><td>esp_referencia_radio_20261221_145312.log</td><td>2047</td><td>0</td><td>0</td><td>1352</td><td>180.8</td><td>181.0</td><td>182.0</td></tr><tr><td>Otimizada</td><td>esp_otimizada_monitor_20261222_162241.log</td><td>66</td><td>0</td><td>0</td><td>538</td><td>188.5</td><td>184.0</td><td>186.0</td></tr><tr><td>Otimizada</td><td>esp_otimizada_radio_20261220_144121.log</td><td>7166</td><td>0</td><td>1</td><td>539</td><td>180.5</td><td>180.0</td><td>182.0</td></tr><tr><td>Otimizada</td><td>esp_otimizada_udp_20261222_160157.log</td><td>146</td><td>0</td><td>0</td><td>538</td><td>183.1</td><td>181.0</td><td>183.0</td></tr><tr><td>Otimizada</td><td>esp_otimizada_udp_20261222_161035.log</td><td>175</td><td>0</td><td>0</td><td>538</td><td>182.6</td><td>181.0</td><td>182.0</td></tr><tr><td>Baseline</td><td>esp_baseline_radio_20261221_183301.log</td><td>3080</td><td>0</td><td>0</td><td>279</td><td>180.6</td><td>180.0</td><td>182.0</td></tr></table></div></details><p class=arq><a href="esp32.svg">SVG</a> · <a href="esp32.pdf">PDF</a></p></figure>
+<h3 id="s1">Efeito de cada otimização</h3>
+<figure><h2>Verificação da assinatura (V02): crate rsa e ring</h2><p>Trocar o rsa pelo ring deixa a V02 cerca de 8 vezes mais rápida nas duas condições. Com pacotes espaçados tudo fica mais lento, porque o Pi baixa o clock.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" width="680" height="210" font-family="Arial, Helvetica, sans-serif"><line x1="165.0" y1="6.0" x2="165.0" y2="166.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="165.0" y="182.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="293.3" y1="6.0" x2="293.3" y2="166.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="293.3" y="182.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >2</text>
+<line x1="421.7" y1="6.0" x2="421.7" y2="166.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="421.7" y="182.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >4</text>
+<line x1="550.0" y1="6.0" x2="550.0" y2="166.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="550.0" y="182.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >6</text>
+<line x1="165.0" y1="6.0" x2="165.0" y2="166.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="357.5" y="201.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Mediana do tempo da V02 (ms)</text>
+<text x="8.0" y="21.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Carga contínua</text>
+<text x="157.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >rsa</text>
+<path d="M165.0,33.0h133.3q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-133.3z" fill="#8a8a8a" data-dica="Carga contínua, rsa: mediana 2,139 ms, n = 500"/>
+<text x="309.3" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >2,14 ms</text>
+<text x="157.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >ring</text>
+<path d="M165.0,57.0h12.4q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-12.4z" fill="#00b894" data-dica="Carga contínua, ring: mediana 0,256 ms, n = 500"/>
+<text x="188.4" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,26 ms (8,4× mais rápido)</text>
+<text x="8.0" y="101.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Um pacote por segundo</text>
+<text x="157.0" y="125.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >rsa</text>
+<path d="M165.0,113.0h322.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-322.7z" fill="#8a8a8a" data-dica="Um pacote por segundo, rsa: mediana 5,092 ms, n = 30"/>
+<text x="498.7" y="125.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >5,09 ms</text>
+<text x="157.0" y="149.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >ring</text>
+<path d="M165.0,137.0h36.1q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-36.1z" fill="#00b894" data-dica="Um pacote por segundo, ring: mediana 0,625 ms, n = 30"/>
+<text x="212.1" y="149.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,63 ms (8,2× mais rápido)</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Rodada</th><th>Modo</th><th>n</th><th>Média (ms)</th><th>Mediana (ms)</th><th>DP (ms)</th><th>p95 (ms)</th><th>Ganho na mediana</th></tr><tr><td>continua</td><td>rsa</td><td>500</td><td>2.137</td><td>2.139</td><td>0.006</td><td>2.144</td><td>1.00</td></tr><tr><td>continua</td><td>ring</td><td>500</td><td>0.256</td><td>0.256</td><td>0.003</td><td>0.265</td><td>8.36</td></tr><tr><td>esparsa</td><td>rsa</td><td>30</td><td>5.112</td><td>5.092</td><td>0.092</td><td>5.151</td><td>1.00</td></tr><tr><td>esparsa</td><td>ring</td><td>30</td><td>0.622</td><td>0.625</td><td>0.017</td><td>0.639</td><td>8.15</td></tr></table></div></details><p class=arq><a href="v02_backends.svg">SVG</a> · <a href="v02_backends.pdf">PDF</a></p></figure>
+<figure><h2>Efeito de remover a PoE na V03</h2><p>Remover a PoE já acelera a V03, e guardar o H(id) acelera mais. Nenhum veredito mudou entre os três modos. A rodada com o governor em “performance” deu os mesmos tempos da carga contínua e não foi repetida aqui.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 258" width="680" height="258" font-family="Arial, Helvetica, sans-serif"><line x1="215.0" y1="6.0" x2="215.0" y2="214.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="215.0" y="230.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="302.5" y1="6.0" x2="302.5" y2="214.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="302.5" y="230.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >5</text>
+<line x1="390.0" y1="6.0" x2="390.0" y2="214.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="390.0" y="230.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<line x1="477.5" y1="6.0" x2="477.5" y2="214.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="477.5" y="230.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >15</text>
+<line x1="565.0" y1="6.0" x2="565.0" y2="214.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="565.0" y="230.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >20</text>
+<line x1="215.0" y1="6.0" x2="215.0" y2="214.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="390.0" y="249.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Mediana do tempo da V03 (ms); entre parênteses, o ganho sobre a PoE</text>
+<text x="8.0" y="21.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Carga contínua</text>
+<text x="207.0" y="45.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Com PoE (referência)</text>
+<path d="M215.0,33.0h213.4q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-213.4z" fill="#257de0" data-dica="Carga contínua, com PoE: mediana 12,423 ms, p95 13,731 ms, n = 600"/>
+<text x="439.4" y="45.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >12,42 ms</text>
+<text x="207.0" y="69.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Direta, sem PoE</text>
+<path d="M215.0,57.0h119.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-119.7z" fill="#f47230" data-dica="Carga contínua, direta, a frio: mediana 7,068 ms, p95 7,280 ms, n = 600"/>
+<text x="345.7" y="69.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >7,07 ms (1,76×)</text>
+<text x="207.0" y="93.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Direta, com H(id) em cache</text>
+<path d="M215.0,81.0h65.1q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-65.1z" fill="#00b894" data-dica="Carga contínua, direta, H(id) em cache: mediana 3,946 ms, p95 3,958 ms, n = 600"/>
+<text x="291.1" y="93.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >3,95 ms (3,15×)</text>
+<text x="8.0" y="125.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Um pacote por segundo</text>
+<text x="207.0" y="149.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Com PoE (referência)</text>
+<path d="M215.0,137.0h328.2q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-328.2z" fill="#257de0" data-dica="Um pacote por segundo, com PoE: mediana 18,983 ms, p95 21,204 ms, n = 90"/>
+<text x="554.2" y="149.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >18,98 ms</text>
+<text x="207.0" y="173.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Direta, sem PoE</text>
+<path d="M215.0,161.0h230.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-230.0z" fill="#f47230" data-dica="Um pacote por segundo, direta, a frio: mediana 13,374 ms, p95 15,054 ms, n = 90"/>
+<text x="456.0" y="173.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >13,37 ms (1,42×)</text>
+<text x="207.0" y="197.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Direta, com H(id) em cache</text>
+<path d="M215.0,185.0h154.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-154.0z" fill="#00b894" data-dica="Um pacote por segundo, direta, H(id) em cache: mediana 9,028 ms, p95 9,440 ms, n = 90"/>
+<text x="380.0" y="197.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >9,03 ms (2,10×)</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Rodada</th><th>Modo</th><th>n</th><th>Média (ms)</th><th>Mediana (ms)</th><th>DP (ms)</th><th>p95 (ms)</th><th>Ganho na mediana</th></tr><tr><td>ondemand</td><td>com PoE</td><td>600</td><td>12.311</td><td>12.423</td><td>1.212</td><td>13.731</td><td>1.00</td></tr><tr><td>ondemand</td><td>direta, a frio</td><td>600</td><td>6.389</td><td>7.068</td><td>1.115</td><td>7.280</td><td>1.76</td></tr><tr><td>ondemand</td><td>direta, H(id) em cache</td><td>600</td><td>3.940</td><td>3.946</td><td>0.019</td><td>3.958</td><td>3.15</td></tr><tr><td>ondemand</td><td>só hash_to_prime</td><td>600</td><td>2.444</td><td>3.111</td><td>1.100</td><td>3.329</td><td></td></tr><tr><td>ondemand</td><td>só a exponenciação</td><td>600</td><td>3.032</td><td>3.026</td><td>0.020</td><td>3.056</td><td></td></tr><tr><td>ondemand_esparso</td><td>com PoE</td><td>90</td><td>19.033</td><td>18.983</td><td>1.462</td><td>21.204</td><td>1.00</td></tr><tr><td>ondemand_esparso</td><td>direta, a frio</td><td>90</td><td>12.930</td><td>13.374</td><td>1.724</td><td>15.054</td><td>1.42</td></tr><tr><td>ondemand_esparso</td><td>direta, H(id) em cache</td><td>90</td><td>8.986</td><td>9.028</td><td>0.386</td><td>9.440</td><td>2.10</td></tr><tr><td>ondemand_esparso</td><td>só hash_to_prime</td><td>90</td><td>5.735</td><td>7.389</td><td>2.557</td><td>7.918</td><td></td></tr><tr><td>ondemand_esparso</td><td>só a exponenciação</td><td>90</td><td>7.091</td><td>7.157</td><td>0.187</td><td>7.279</td><td></td></tr><tr><td>performance</td><td>com PoE</td><td>600</td><td>12.308</td><td>12.424</td><td>1.210</td><td>13.732</td><td>1.00</td></tr><tr><td>performance</td><td>direta, a frio</td><td>600</td><td>6.388</td><td>7.068</td><td>1.116</td><td>7.280</td><td>1.76</td></tr><tr><td>performance</td><td>direta, H(id) em cache</td><td>600</td><td>3.940</td><td>3.946</td><td>0.022</td><td>3.957</td><td>3.15</td></tr><tr><td>performance</td><td>só hash_to_prime</td><td>600</td><td>2.443</td><td>3.110</td><td>1.100</td><td>3.329</td><td></td></tr><tr><td>performance</td><td>só a exponenciação</td><td>600</td><td>3.031</td><td>3.026</td><td>0.017</td><td>3.056</td><td></td></tr></table></div></details><p class=arq><a href="ablacao_v03.svg">SVG</a> · <a href="ablacao_v03.pdf">PDF</a></p></figure>
+<figure><h2>Vazão do controlador</h2><p>Sem caches, a vazão cresce com os workers. Com caches e 2 ou mais workers, ela entra na faixa da baseline (≈1.100 a 1.300), e as diferenças dentro dessa faixa não são conclusivas: a ordem entre 2 e 4 workers mudou de uma rodada para a outra. Na última rodada, 2 e 4 workers sem caches rodaram com o clock limitado pela temperatura. “Como no TCC” é a otimizada com as opções antigas, e não a versão de referência.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 446" width="680" height="446" font-family="Arial, Helvetica, sans-serif"><rect x="8" y="4" width="12" height="12" rx="2" fill="#8a8a8a"/>
+<text x="26.0" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >última rodada</text>
+<circle cx="135.8" cy="10.0" r="5" fill="#fff" stroke="#191919" stroke-width="2"/>
+<text x="147.8" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >rodada anterior</text>
+<line x1="235.0" y1="34.0" x2="235.0" y2="402.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="235.0" y="418.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="340.0" y1="34.0" x2="340.0" y2="402.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="340.0" y="418.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >500</text>
+<line x1="445.0" y1="34.0" x2="445.0" y2="402.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="445.0" y="418.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1.000</text>
+<line x1="550.0" y1="34.0" x2="550.0" y2="402.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="550.0" y="418.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1.500</text>
+<line x1="235.0" y1="34.0" x2="235.0" y2="402.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="392.5" y="437.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Maior taxa sustentada por 30 s sem descarte (pacotes/s)</text>
+<text x="8.0" y="49.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Como no TCC (serial, log completo)</text>
+<text x="227.0" y="73.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >1 worker</text>
+<path d="M235.0,61.0h19.3q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-19.3z" fill="#8a8a8a" data-dica="como no TCC: serial, sem cache, log completo: 110,8 pacotes/s (última rodada)"/>
+<circle cx="256.5" cy="69.5" r="4" fill="#fff" stroke="#191919" stroke-width="2" data-dica="como no TCC: serial, sem cache, log completo: 102,4 pacotes/s (rodada anterior)"/>
+<text x="268.5" y="73.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >111 (antes, 102)</text>
+<text x="8.0" y="105.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Otimizada, sem caches</text>
+<text x="227.0" y="129.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >1 worker</text>
+<path d="M235.0,117.0h27.4q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-27.4z" fill="#f47230" data-dica="1 worker, sem cache: 149,6 pacotes/s (última rodada)"/>
+<circle cx="265.5" cy="125.5" r="4" fill="#fff" stroke="#191919" stroke-width="2" data-dica="1 worker, sem cache: 145,4 pacotes/s (rodada anterior)"/>
+<text x="277.5" y="129.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >150 (antes, 145)</text>
+<text x="227.0" y="153.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >2 workers</text>
+<path d="M235.0,141.0h50.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-50.7z" fill="#f47230" data-dica="2 workers, sem cache: 260,6 pacotes/s (última rodada)"/>
+<circle cx="288.2" cy="149.5" r="4" fill="#fff" stroke="#191919" stroke-width="2" data-dica="2 workers, sem cache: 253,4 pacotes/s (rodada anterior)"/>
+<text x="300.2" y="153.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >261 (antes, 253)</text>
+<text x="227.0" y="177.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >4 workers</text>
+<path d="M235.0,165.0h101.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-101.6z" fill="#f47230" data-dica="4 workers, sem cache: 502,8 pacotes/s (última rodada)"/>
+<circle cx="339.2" cy="173.5" r="4" fill="#fff" stroke="#191919" stroke-width="2" data-dica="4 workers, sem cache: 496,1 pacotes/s (rodada anterior)"/>
+<text x="351.2" y="177.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >503 (antes, 496)</text>
+<text x="8.0" y="209.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Otimizada, com caches</text>
+<text x="227.0" y="233.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >1 worker</text>
+<path d="M235.0,221.0h71.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-71.6z" fill="#00b894" data-dica="1 worker, com caches: 359,9 pacotes/s (última rodada)"/>
+<circle cx="307.7" cy="229.5" r="4" fill="#fff" stroke="#191919" stroke-width="2" data-dica="1 worker, com caches: 346,4 pacotes/s (rodada anterior)"/>
+<text x="319.7" y="233.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >360 (antes, 346)</text>
+<text x="227.0" y="257.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >2 workers</text>
+<path d="M235.0,245.0h247.3q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-247.3z" fill="#00b894" data-dica="2 workers, com caches: 1.196,7 pacotes/s (última rodada)"/>
+<circle cx="477.0" cy="253.5" r="4" fill="#fff" stroke="#191919" stroke-width="2" data-dica="2 workers, com caches: 1.152,2 pacotes/s (rodada anterior)"/>
+<text x="493.3" y="257.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1.197 (antes, 1.152)</text>
+<text x="227.0" y="281.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >4 workers</text>
+<path d="M235.0,269.0h227.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-227.6z" fill="#00b894" data-dica="4 workers, com caches: 1.102,8 pacotes/s (última rodada)"/>
+<circle cx="505.3" cy="277.5" r="4" fill="#fff" stroke="#191919" stroke-width="2" data-dica="4 workers, com caches: 1.287,2 pacotes/s (rodada anterior)"/>
+<text x="517.3" y="281.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1.103 (antes, 1.287)</text>
+<text x="8.0" y="313.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Baseline (só assinatura)</text>
+<text x="227.0" y="337.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >1 worker</text>
+<path d="M235.0,325.0h233.9q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-233.9z" fill="#f2a600" data-dica="baseline, 1 worker: 1.133,0 pacotes/s (última rodada)"/>
+<text x="479.9" y="337.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1.133</text>
+<text x="227.0" y="361.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >2 workers</text>
+<path d="M235.0,349.0h227.9q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-227.9z" fill="#f2a600" data-dica="baseline, 2 workers: 1.104,5 pacotes/s (última rodada)"/>
+<text x="473.9" y="361.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1.105</text>
+<text x="227.0" y="385.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >4 workers</text>
+<path d="M235.0,373.0h257.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-257.7z" fill="#f2a600" data-dica="baseline, 4 workers: 1.246,3 pacotes/s (última rodada)"/>
+<text x="503.7" y="385.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >1.246</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Configuração</th><th>Saturado (pacotes/s)</th><th>Máxima (pacotes/s)</th><th>Sensores a 1/4 s</th><th>Limite</th></tr><tr><td>baseline, 1 worker</td><td>1570.5</td><td>1133.0</td><td>4532</td><td>controlador</td></tr><tr><td>baseline, 2 workers</td><td>1785.0</td><td>1104.5</td><td>4417</td><td>controlador</td></tr><tr><td>baseline, 4 workers</td><td>1726.1</td><td>1246.3</td><td>4985</td><td>controlador</td></tr><tr><td>como no TCC: serial, sem cache, log completo</td><td>113.9</td><td>110.8</td><td>443</td><td>controlador</td></tr><tr><td>1 worker, sem cache</td><td>152.6</td><td>149.6</td><td>598</td><td>controlador</td></tr><tr><td>2 workers, sem cache</td><td>297.0</td><td>260.6</td><td>1042</td><td>controlador</td></tr><tr><td>4 workers, sem cache</td><td>515.5</td><td>502.8</td><td>2011</td><td>controlador</td></tr><tr><td>1 worker, com caches</td><td>409.7</td><td>359.9</td><td>1439</td><td>controlador</td></tr><tr><td>2 workers, com caches</td><td>1653.4</td><td>1196.7</td><td>4786</td><td>controlador</td></tr><tr><td>4 workers, com caches</td><td>1776.0</td><td>1102.8</td><td>4411</td><td>controlador</td></tr></table></div></details><p class=arq><a href="vazao.svg">SVG</a> · <a href="vazao.pdf">PDF</a></p></figure>
+<h3 id="s2">Segurança</h3>
+<figure><h2>Resultado da bateria de ataques</h2><p>Cada célula mostra quantos dos pacotes recebidos tiveram o veredito esperado e, abaixo, a camada que decide. Todos conferem. Na otimizada, alguns cenários têm 98 ou 99 em vez de 100 porque 6 pacotes se perderam na rede.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 464" width="680" height="464" font-family="Arial, Helvetica, sans-serif"><text x="256.0" y="16.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >Referência</text>
+<text x="376.0" y="16.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >Otimizada (justa)</text>
+<text x="496.0" y="16.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >Otimizada</text>
+<text x="616.0" y="16.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >Baseline</text>
+<text x="8.0" y="47.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >B1</text>
+<text x="36.0" y="47.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >legítimo</text>
+<rect x="197.0" y="27" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="B1, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="42.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="55.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >aceito</text>
+<rect x="317.0" y="27" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="B1, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="42.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="55.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >aceito</text>
+<rect x="437.0" y="27" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="B1, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="42.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="55.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >aceito</text>
+<rect x="557.0" y="27" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="B1, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="42.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="55.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >aceito</text>
+<text x="8.0" y="83.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S1</text>
+<text x="36.0" y="83.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness aleatória</text>
+<rect x="197.0" y="63" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S1, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="78.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="91.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="317.0" y="63" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S1, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="78.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="91.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<rect x="437.0" y="63" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S1, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="78.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="91.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<text x="616.0" y="83.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="119.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S2</text>
+<text x="36.0" y="119.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness vazia</text>
+<rect x="197.0" y="99" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S2, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="114.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="127.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="317.0" y="99" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S2, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="114.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="127.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="437.0" y="99" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S2, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="114.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="127.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<text x="616.0" y="119.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="155.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S3</text>
+<text x="36.0" y="155.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness corrompida</text>
+<rect x="197.0" y="135" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S3, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="150.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="163.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="317.0" y="135" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S3, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="150.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="163.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<rect x="437.0" y="135" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S3, Otimizada (padrão): 99 de 99 como esperado; 100 enviados"/>
+<text x="496.0" y="150.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 99/99</text>
+<text x="496.0" y="163.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<text x="616.0" y="155.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="191.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S4</text>
+<text x="36.0" y="191.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >assinatura inválida</text>
+<rect x="197.0" y="171" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S4, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="186.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="199.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V02</text>
+<rect x="317.0" y="171" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S4, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="186.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="199.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V02</text>
+<rect x="437.0" y="171" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S4, Otimizada (padrão): 99 de 99 como esperado; 100 enviados"/>
+<text x="496.0" y="186.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 99/99</text>
+<text x="496.0" y="199.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V02</text>
+<rect x="557.0" y="171" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S4, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="186.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="199.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V02</text>
+<text x="8.0" y="227.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S5</text>
+<text x="36.0" y="227.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness de outro sensor</text>
+<rect x="197.0" y="207" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S5, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="222.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="235.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<rect x="317.0" y="207" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S5, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="222.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="235.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<rect x="437.0" y="207" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S5, Otimizada (padrão): 99 de 99 como esperado; 100 enviados"/>
+<text x="496.0" y="222.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 99/99</text>
+<text x="496.0" y="235.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 aritmética</text>
+<text x="616.0" y="227.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="263.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >S6</text>
+<text x="36.0" y="263.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >witness não canônica</text>
+<text x="256.0" y="263.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<rect x="317.0" y="243" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S6, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="258.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="271.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<rect x="437.0" y="243" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="S6, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="258.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="271.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V03 formato</text>
+<text x="616.0" y="263.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="8.0" y="299.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >F5</text>
+<text x="36.0" y="299.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >campo 5 presente</text>
+<text x="256.0" y="299.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="376.0" y="299.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<text x="496.0" y="299.0" text-anchor="middle" fill="#8a8a8a" font-size="11" font-weight="400" >não se aplica</text>
+<rect x="557.0" y="279" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="F5, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="294.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="307.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<text x="8.0" y="335.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >R1</text>
+<text x="36.0" y="335.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >timestamp vencido</text>
+<rect x="197.0" y="315" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R1, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="330.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="343.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V01</text>
+<rect x="317.0" y="315" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R1, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="330.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="343.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V01</text>
+<rect x="437.0" y="315" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R1, Otimizada (padrão): 99 de 99 como esperado; 100 enviados"/>
+<text x="496.0" y="330.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 99/99</text>
+<text x="496.0" y="343.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V01</text>
+<rect x="557.0" y="315" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R1, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="330.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="343.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >V01</text>
+<text x="8.0" y="371.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >R2</text>
+<text x="36.0" y="371.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >pacote repetido</text>
+<rect x="197.0" y="351" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R2, Referência (TCC): 200 de 200 como esperado; 200 enviados"/>
+<text x="256.0" y="366.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 200/200</text>
+<text x="256.0" y="379.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >1º aceito, 2º V01b</text>
+<rect x="317.0" y="351" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R2, Otimizada, sem caches (justa): 200 de 200 como esperado; 200 enviados"/>
+<text x="376.0" y="366.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 200/200</text>
+<text x="376.0" y="379.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >1º aceito, 2º V01b</text>
+<rect x="437.0" y="351" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R2, Otimizada (padrão): 198 de 198 como esperado; 200 enviados"/>
+<text x="496.0" y="366.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 198/198</text>
+<text x="496.0" y="379.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >1º aceito, 2º V01b</text>
+<rect x="557.0" y="351" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="R2, Baseline (só assinatura): 200 de 200 como esperado; 200 enviados"/>
+<text x="616.0" y="366.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 200/200</text>
+<text x="616.0" y="379.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >1º aceito, 2º V01b</text>
+<text x="8.0" y="407.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >D1</text>
+<text x="36.0" y="407.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >malformado</text>
+<rect x="197.0" y="387" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D1, Referência (TCC): 4 de 4 como esperado; 4 enviados"/>
+<text x="256.0" y="402.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 4/4</text>
+<text x="256.0" y="415.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="317.0" y="387" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D1, Otimizada, sem caches (justa): 4 de 4 como esperado; 4 enviados"/>
+<text x="376.0" y="402.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 4/4</text>
+<text x="376.0" y="415.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="437.0" y="387" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D1, Otimizada (padrão): 4 de 4 como esperado; 4 enviados"/>
+<text x="496.0" y="402.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 4/4</text>
+<text x="496.0" y="415.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="557.0" y="387" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D1, Baseline (só assinatura): 4 de 4 como esperado; 4 enviados"/>
+<text x="616.0" y="402.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 4/4</text>
+<text x="616.0" y="415.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<text x="8.0" y="443.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >D2</text>
+<text x="36.0" y="443.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >rajada de lixo</text>
+<rect x="197.0" y="423" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D2, Referência (TCC): 100 de 100 como esperado; 100 enviados"/>
+<text x="256.0" y="438.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="256.0" y="451.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="317.0" y="423" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D2, Otimizada, sem caches (justa): 100 de 100 como esperado; 100 enviados"/>
+<text x="376.0" y="438.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="376.0" y="451.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="437.0" y="423" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D2, Otimizada (padrão): 100 de 100 como esperado; 100 enviados"/>
+<text x="496.0" y="438.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="496.0" y="451.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text>
+<rect x="557.0" y="423" width="118.0" height="34" rx="4" fill="#cce3fd" data-dica="D2, Baseline (só assinatura): 100 de 100 como esperado; 100 enviados"/>
+<text x="616.0" y="438.0" text-anchor="middle" fill="#191919" font-size="12" font-weight="700" >✓ 100/100</text>
+<text x="616.0" y="451.0" text-anchor="middle" fill="#595959" font-size="10.5" font-weight="400" >CBOR</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Sessão</th><th>Cenário</th><th>Enviados</th><th>Recebidos</th><th>Aceitos</th><th>Camada esperada</th><th>Como esperado</th></tr><tr><td>Referência</td><td>ataques</td><td>B1</td><td>100</td><td>100</td><td>100</td><td>ACEITO</td><td>100</td></tr><tr><td>Referência</td><td>ataques</td><td>S1</td><td>100</td><td>100</td><td>0</td><td>V03_SINTATICA</td><td>100</td></tr><tr><td>Referência</td><td>ataques</td><td>S2</td><td>100</td><td>100</td><td>0</td><td>V03_SINTATICA</td><td>100</td></tr><tr><td>Referência</td><td>ataques</td><td>S3</td><td>100</td><td>100</td><td>0</td><td>V03_SINTATICA</td><td>100</td></tr><tr><td>Referência</td><td>ataques</td><td>S4</td><td>100</td><td>100</td><td>0</td><td>V02_ASSINATURA</td><td>100</td></tr><tr><td>Referência</td><td>ataques</td><td>S5</td><td>100</td><td>100</td><td>0</td><td>V03_ARITMETICA</td><td>100</td></tr><tr><td>Referência</td><td>ataques</td><td>R1</td><td>100</td><td>100</td><td>0</td><td>V01_TIMESTAMP</td><td>100</td></tr><tr><td>Referência</td><td>ataques</td><td>R2</td><td>200</td><td>200</td><td>100</td><td>ACEITO + V01b_DUPLICATA</td><td>200</td></tr><tr><td>Referência</td><td>ataques</td><td>D1</td><td>4</td><td>4</td><td>0</td><td>C00_CBOR</td><td>4</td></tr><tr><td>Referência</td><td>ataques</td><td>D2</td><td>100</td><td>100</td><td>0</td><td>C00_CBOR</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques</td><td>B1</td><td>100</td><td>100</td><td>100</td><td>ACEITO</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques</td><td>S1</td><td>100</td><td>100</td><td>0</td><td>V03_ARITMETICA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques</td><td>S2</td><td>100</td><td>100</td><td>0</td><td>V03_SINTATICA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques</td><td>S3</td><td>100</td><td>99</td><td>0</td><td>V03_ARITMETICA</td><td>99</td></tr><tr><td>Otimizada</td><td>ataques</td><td>S4</td><td>100</td><td>99</td><td>0</td><td>V02_ASSINATURA</td><td>99</td></tr><tr><td>Otimizada</td><td>ataques</td><td>S5</td><td>100</td><td>99</td><td>0</td><td>V03_ARITMETICA</td><td>99</td></tr><tr><td>Otimizada</td><td>ataques</td><td>S6</td><td>100</td><td>100</td><td>0</td><td>V03_SINTATICA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques</td><td>R1</td><td>100</td><td>99</td><td>0</td><td>V01_TIMESTAMP</td><td>99</td></tr><tr><td>Otimizada</td><td>ataques</td><td>R2</td><td>200</td><td>198</td><td>100</td><td>ACEITO + V01b_DUPLICATA</td><td>198</td></tr><tr><td>Otimizada</td><td>ataques</td><td>D1</td><td>4</td><td>4</td><td>0</td><td>C00_CBOR</td><td>4</td></tr><tr><td>Otimizada</td><td>ataques</td><td>D2</td><td>100</td><td>100</td><td>0</td><td>C00_CBOR</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>B1</td><td>100</td><td>100</td><td>100</td><td>ACEITO</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>S1</td><td>100</td><td>100</td><td>0</td><td>V03_ARITMETICA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>S2</td><td>100</td><td>100</td><td>0</td><td>V03_SINTATICA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>S3</td><td>100</td><td>100</td><td>0</td><td>V03_ARITMETICA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>S4</td><td>100</td><td>100</td><td>0</td><td>V02_ASSINATURA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>S5</td><td>100</td><td>100</td><td>0</td><td>V03_ARITMETICA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>S6</td><td>100</td><td>100</td><td>0</td><td>V03_SINTATICA</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>R1</td><td>100</td><td>100</td><td>0</td><td>V01_TIMESTAMP</td><td>100</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>R2</td><td>200</td><td>200</td><td>100</td><td>ACEITO + V01b_DUPLICATA</td><td>200</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>D1</td><td>4</td><td>4</td><td>0</td><td>C00_CBOR</td><td>4</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>D2</td><td>100</td><td>100</td><td>0</td><td>C00_CBOR</td><td>100</td></tr><tr><td>Baseline</td><td>ataques</td><td>B1</td><td>100</td><td>100</td><td>100</td><td>ACEITO</td><td>100</td></tr><tr><td>Baseline</td><td>ataques</td><td>S4</td><td>100</td><td>100</td><td>0</td><td>V02_ASSINATURA</td><td>100</td></tr><tr><td>Baseline</td><td>ataques</td><td>F5</td><td>100</td><td>100</td><td>0</td><td>C00_CBOR</td><td>100</td></tr><tr><td>Baseline</td><td>ataques</td><td>R1</td><td>100</td><td>100</td><td>0</td><td>V01_TIMESTAMP</td><td>100</td></tr><tr><td>Baseline</td><td>ataques</td><td>R2</td><td>200</td><td>200</td><td>100</td><td>ACEITO + V01b_DUPLICATA</td><td>200</td></tr><tr><td>Baseline</td><td>ataques</td><td>D1</td><td>4</td><td>4</td><td>0</td><td>C00_CBOR</td><td>4</td></tr><tr><td>Baseline</td><td>ataques</td><td>D2</td><td>100</td><td>100</td><td>0</td><td>C00_CBOR</td><td>100</td></tr></table></div></details><p class=arq><a href="ataques.svg">SVG</a> · <a href="ataques.pdf">PDF</a></p></figure>
+<figure><h2>Tempo até rejeitar cada ataque</h2><p>Cada passo da grade é 10 vezes maior que o anterior. Repetições e pacotes vencidos caem em centésimos de ms. O ataque mais caro para a otimizada é a witness falsa com assinatura válida: ≈10 ms, contra 0,65 ms de um pacote aceito. A baseline não tem a V03.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 374" width="680" height="374" font-family="Arial, Helvetica, sans-serif"><circle cx="14.0" cy="10.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="26.0" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >Referência (TCC)</text>
+<polygon points="151.0,5.4 160.2,5.4 160.2,14.6 151.0,14.6" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<text x="167.6" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >Otimizada, sem caches (justa)</text>
+<polygon points="383.0,4.0 388.8,14.5 377.2,14.5" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<text x="395.0" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >Otimizada (padrão)</text>
+<polygon points="14.0,23.5 20.5,30.0 14.0,36.5 7.5,30.0" fill="#f2a600" stroke="#fff" stroke-width="1.5"/>
+<text x="26.0" y="34.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >Baseline (só assinatura)</text>
+<line x1="225.4" y1="54.0" x2="225.4" y2="330.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="225.4" y="346.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0,01</text>
+<line x1="342.9" y1="54.0" x2="342.9" y2="330.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="342.9" y="346.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0,1</text>
+<line x1="460.4" y1="54.0" x2="460.4" y2="330.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="460.4" y="346.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1</text>
+<line x1="577.9" y1="54.0" x2="577.9" y2="330.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="577.9" y="346.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<text x="180.0" y="81.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >V01: timestamp vencido</text>
+<circle cx="242.5" cy="62.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Referência (TCC), V01: timestamp vencido: mediana 0,014 ms, n = 100"/>
+<polygon points="209.4,67.4 218.6,67.4 218.6,76.6 209.4,76.6" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Otimizada, sem caches (justa), V01: timestamp vencido: mediana 0,008 ms, n = 100"/>
+<polygon points="220.0,76.0 225.7,86.5 214.2,86.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Otimizada (padrão), V01: timestamp vencido: mediana 0,009 ms, n = 99"/>
+<polygon points="207.2,85.5 213.7,92.0 207.2,98.5 200.7,92.0" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-dica="Baseline (só assinatura), V01: timestamp vencido: mediana 0,007 ms, n = 100"/>
+<line x1="8.0" y1="100.0" x2="660.0" y2="100.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="180.0" y="127.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >V01b: duplicata</text>
+<circle cx="274.1" cy="108.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Referência (TCC), V01b: duplicata: mediana 0,026 ms, n = 100"/>
+<polygon points="234.2,113.4 243.4,113.4 243.4,122.6 234.2,122.6" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Otimizada, sem caches (justa), V01b: duplicata: mediana 0,013 ms, n = 100"/>
+<polygon points="242.5,122.0 248.3,132.5 236.8,132.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Otimizada (padrão), V01b: duplicata: mediana 0,014 ms, n = 98"/>
+<polygon points="238.8,131.5 245.3,138.0 238.8,144.5 232.3,138.0" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-dica="Baseline (só assinatura), V01b: duplicata: mediana 0,013 ms, n = 100"/>
+<line x1="8.0" y1="146.0" x2="660.0" y2="146.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="180.0" y="173.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >V02: assinatura inválida</text>
+<circle cx="543.9" cy="154.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Referência (TCC), V02: assinatura inválida: mediana 5,143 ms, n = 100"/>
+<polygon points="538.8,159.4 548.0,159.4 548.0,168.6 538.8,168.6" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Otimizada, sem caches (justa), V02: assinatura inválida: mediana 5,086 ms, n = 100"/>
+<polygon points="437.5,168.0 443.3,178.5 431.8,178.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Otimizada (padrão), V02: assinatura inválida: mediana 0,639 ms, n = 99"/>
+<polygon points="437.1,177.5 443.6,184.0 437.1,190.5 430.6,184.0" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-dica="Baseline (só assinatura), V02: assinatura inválida: mediana 0,634 ms, n = 100"/>
+<line x1="8.0" y1="192.0" x2="660.0" y2="192.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="180.0" y="219.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >V03: formato da witness</text>
+<circle cx="544.4" cy="200.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Referência (TCC), V03: formato da witness: mediana 5,188 ms, n = 300"/>
+<polygon points="538.9,205.4 548.1,205.4 548.1,214.6 538.9,214.6" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Otimizada, sem caches (justa), V03: formato da witness: mediana 5,096 ms, n = 200"/>
+<polygon points="438.2,214.0 444.0,224.5 432.5,224.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Otimizada (padrão), V03: formato da witness: mediana 0,648 ms, n = 200"/>
+<line x1="8.0" y1="238.0" x2="660.0" y2="238.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="180.0" y="265.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >V03: witness falsa</text>
+<circle cx="621.8" cy="246.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Referência (TCC), V03: witness falsa: mediana 23,636 ms, n = 100"/>
+<polygon points="609.0,251.4 618.2,251.4 618.2,260.6 609.0,260.6" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Otimizada, sem caches (justa), V03: witness falsa: mediana 20,143 ms, n = 300"/>
+<polygon points="577.8,260.0 583.6,270.5 572.1,270.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Otimizada (padrão), V03: witness falsa: mediana 9,995 ms, n = 298"/>
+<line x1="8.0" y1="284.0" x2="660.0" y2="284.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="180.0" y="311.0" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >Pacote aceito</text>
+<circle cx="619.4" cy="292.0" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Referência (TCC), Pacote aceito: mediana 22,585 ms, n = 200"/>
+<polygon points="612.9,297.4 622.1,297.4 622.1,306.6 612.9,306.6" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Otimizada, sem caches (justa), Pacote aceito: mediana 21,728 ms, n = 200"/>
+<polygon points="438.2,306.0 443.9,316.5 432.4,316.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Otimizada (padrão), Pacote aceito: mediana 0,647 ms, n = 200"/>
+<polygon points="437.8,315.5 444.3,322.0 437.8,328.5 431.3,322.0" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-dica="Baseline (só assinatura), Pacote aceito: mediana 0,643 ms, n = 200"/>
+<line x1="190.0" y1="54.0" x2="190.0" y2="330.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="425.0" y="365.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Mediana do tempo até o veredito (ms), em escala logarítmica</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Versão</th><th>Sessão</th><th>Camada</th><th>n</th><th>Média (ms)</th><th>Mediana (ms)</th><th>DP (ms)</th><th>p95 (ms)</th></tr><tr><td>Referência</td><td>ataques</td><td>ACEITO</td><td>200</td><td>36.649</td><td>22.585</td><td>204.048</td><td>25.112</td></tr><tr><td>Referência</td><td>ataques</td><td>V03_SINTATICA</td><td>300</td><td>6.343</td><td>5.188</td><td>20.694</td><td>5.299</td></tr><tr><td>Referência</td><td>ataques</td><td>V02_ASSINATURA</td><td>100</td><td>5.084</td><td>5.143</td><td>0.368</td><td>5.228</td></tr><tr><td>Referência</td><td>ataques</td><td>V03_ARITMETICA</td><td>100</td><td>23.746</td><td>23.636</td><td>1.378</td><td>26.312</td></tr><tr><td>Referência</td><td>ataques</td><td>V01_TIMESTAMP</td><td>100</td><td>0.015</td><td>0.014</td><td>0.003</td><td>0.020</td></tr><tr><td>Referência</td><td>ataques</td><td>V01b_DUPLICATA</td><td>100</td><td>0.027</td><td>0.026</td><td>0.009</td><td>0.036</td></tr><tr><td>Referência</td><td>ataques</td><td>C00_CBOR</td><td>104</td><td>0.002</td><td>0.001</td><td>0.002</td><td>0.006</td></tr><tr><td>Otimizada</td><td>ataques</td><td>ACEITO</td><td>200</td><td>0.727</td><td>0.647</td><td>1.037</td><td>0.693</td></tr><tr><td>Otimizada</td><td>ataques</td><td>V03_ARITMETICA</td><td>298</td><td>9.772</td><td>9.995</td><td>0.616</td><td>10.094</td></tr><tr><td>Otimizada</td><td>ataques</td><td>V03_SINTATICA</td><td>200</td><td>0.654</td><td>0.648</td><td>0.030</td><td>0.703</td></tr><tr><td>Otimizada</td><td>ataques</td><td>V02_ASSINATURA</td><td>99</td><td>0.642</td><td>0.639</td><td>0.028</td><td>0.681</td></tr><tr><td>Otimizada</td><td>ataques</td><td>V01_TIMESTAMP</td><td>99</td><td>0.009</td><td>0.009</td><td>0.003</td><td>0.015</td></tr><tr><td>Otimizada</td><td>ataques</td><td>V01b_DUPLICATA</td><td>98</td><td>0.015</td><td>0.014</td><td>0.007</td><td>0.022</td></tr><tr><td>Otimizada</td><td>ataques</td><td>C00_CBOR</td><td>104</td><td>0.004</td><td>0.004</td><td>0.008</td><td>0.010</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>ACEITO</td><td>200</td><td>20.499</td><td>21.728</td><td>2.224</td><td>21.872</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>V03_ARITMETICA</td><td>300</td><td>20.117</td><td>20.143</td><td>1.544</td><td>21.804</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>V03_SINTATICA</td><td>200</td><td>5.087</td><td>5.096</td><td>0.136</td><td>5.150</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>V02_ASSINATURA</td><td>100</td><td>5.094</td><td>5.086</td><td>0.027</td><td>5.137</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>V01_TIMESTAMP</td><td>100</td><td>0.009</td><td>0.008</td><td>0.002</td><td>0.014</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>V01b_DUPLICATA</td><td>100</td><td>0.014</td><td>0.013</td><td>0.004</td><td>0.019</td></tr><tr><td>Otimizada</td><td>ataques-justa</td><td>C00_CBOR</td><td>104</td><td>0.003</td><td>0.003</td><td>0.002</td><td>0.006</td></tr><tr><td>Baseline</td><td>ataques</td><td>ACEITO</td><td>200</td><td>0.643</td><td>0.643</td><td>0.053</td><td>0.692</td></tr><tr><td>Baseline</td><td>ataques</td><td>V02_ASSINATURA</td><td>100</td><td>0.640</td><td>0.634</td><td>0.021</td><td>0.676</td></tr><tr><td>Baseline</td><td>ataques</td><td>C00_CBOR</td><td>204</td><td>0.006</td><td>0.006</td><td>0.004</td><td>0.015</td></tr><tr><td>Baseline</td><td>ataques</td><td>V01_TIMESTAMP</td><td>100</td><td>0.008</td><td>0.007</td><td>0.004</td><td>0.014</td></tr><tr><td>Baseline</td><td>ataques</td><td>V01b_DUPLICATA</td><td>100</td><td>0.014</td><td>0.013</td><td>0.004</td><td>0.023</td></tr></table></div></details><p class=arq><a href="tempo_por_camada.svg">SVG</a> · <a href="tempo_por_camada.pdf">PDF</a></p></figure>
+<figure><h2>Revogação e adição de sensores</h2><p>Todos os pacotes tiveram o veredito esperado. A rejeição custa mais, porque o cache não evita a exponenciação de uma witness inválida. A1 é o grupo inicial, A2 vem depois de remover o ESP-42 e A3, depois de adicionar o ESP-99.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" font-family="Arial, Helvetica, sans-serif"><rect x="8" y="4" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="26.0" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >aceito, como esperado</text>
+<rect x="182.6" y="4" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="200.6" y="14.0" text-anchor="start" fill="#595959" font-size="12.5" font-weight="400" >rejeitado na V03, como esperado</text>
+<line x1="255.0" y1="34.0" x2="255.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="255.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >0</text>
+<line x1="318.0" y1="34.0" x2="318.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="318.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >2</text>
+<line x1="381.0" y1="34.0" x2="381.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >4</text>
+<line x1="444.0" y1="34.0" x2="444.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="444.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >6</text>
+<line x1="507.0" y1="34.0" x2="507.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="507.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >8</text>
+<line x1="570.0" y1="34.0" x2="570.0" y2="386.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="570.0" y="402.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<line x1="255.0" y1="34.0" x2="255.0" y2="386.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="412.5" y="421.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Tempo médio de verificação (ms); entre parênteses, pacotes com o veredito esperado</text>
+<text x="8.0" y="49.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >Sensores virtuais</text>
+<text x="247.0" y="73.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A1: ESP-42 legítimo</text>
+<path d="M255.0,61.0h22.8q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-22.8z" fill="#257de0" data-dica="ESP-42 legítimo em A1: 50 de 50 aceitos"/>
+<text x="288.8" y="73.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,85 ms (50/50)</text>
+<text x="247.0" y="97.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A1: ESP-02 legítimo</text>
+<path d="M255.0,85.0h22.8q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-22.8z" fill="#257de0" data-dica="ESP-02 legítimo em A1: 50 de 50 aceitos"/>
+<text x="288.8" y="97.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,85 ms (50/50)</text>
+<text x="247.0" y="121.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A2: ESP-42 revogado, witness antiga</text>
+<path d="M255.0,109.0h239.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-239.5z" fill="#f47230" data-dica="ESP-42 revogado, witness antiga em A2: 50 de 50 rejeitados na V03"/>
+<text x="505.5" y="121.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >7,73 ms (50/50)</text>
+<text x="247.0" y="145.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A2: ESP-02, witness desatualizada</text>
+<path d="M255.0,133.0h237.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-237.6z" fill="#f47230" data-dica="ESP-02, witness desatualizada em A2: 50 de 50 rejeitados na V03"/>
+<text x="503.6" y="145.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >7,67 ms (50/50)</text>
+<text x="247.0" y="169.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A2: ESP-02, witness atualizada</text>
+<path d="M255.0,157.0h20.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-20.6z" fill="#257de0" data-dica="ESP-02, witness atualizada em A2: 50 de 50 aceitos"/>
+<text x="286.6" y="169.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,78 ms (50/50)</text>
+<text x="247.0" y="193.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-99, sensor novo</text>
+<path d="M255.0,181.0h20.6q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-20.6z" fill="#257de0" data-dica="ESP-99, sensor novo em A3: 50 de 50 aceitos"/>
+<text x="286.6" y="193.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,78 ms (50/50)</text>
+<text x="247.0" y="217.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-02, witness atualizada</text>
+<path d="M255.0,205.0h21.8q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-21.8z" fill="#257de0" data-dica="ESP-02, witness atualizada em A3: 50 de 50 aceitos"/>
+<text x="287.8" y="217.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,82 ms (50/50)</text>
+<text x="247.0" y="241.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-02, witness desatualizada</text>
+<path d="M255.0,229.0h236.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-236.0z" fill="#f47230" data-dica="ESP-02, witness desatualizada em A3: 50 de 50 rejeitados na V03"/>
+<text x="502.0" y="241.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >7,62 ms (50/50)</text>
+<text x="247.0" y="265.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-42 revogado</text>
+<path d="M255.0,253.0h256.5q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-256.5z" fill="#f47230" data-dica="ESP-42 revogado em A3: 50 de 50 rejeitados na V03"/>
+<text x="522.5" y="265.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >8,27 ms (50/50)</text>
+<text x="8.0" y="297.0" text-anchor="start" fill="#191919" font-size="12.5" font-weight="700" >ESP32 físico</text>
+<text x="247.0" y="321.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A1: ESP-42 legítimo</text>
+<path d="M255.0,309.0h25.9q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-25.9z" fill="#257de0" data-dica="ESP-42 legítimo em A1: 56 de 56 aceitos"/>
+<text x="291.9" y="321.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,95 ms (56/56)</text>
+<text x="247.0" y="345.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A2: ESP-42 revogado</text>
+<path d="M255.0,333.0h309.7q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-309.7z" fill="#f47230" data-dica="ESP-42 revogado em A2: 55 de 55 rejeitados na V03"/>
+<text x="575.7" y="345.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >9,96 ms (55/55)</text>
+<text x="247.0" y="369.5" text-anchor="end" fill="#191919" font-size="12.5" font-weight="400" >A3: ESP-99, sensor novo</text>
+<path d="M255.0,357.0h25.0q4.0,0 4.0,4.0v9.0q0,4.0 -4.0,4.0h-25.0z" fill="#257de0" data-dica="ESP-99, sensor novo em A3: 55 de 55 aceitos"/>
+<text x="291.0" y="369.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >0,92 ms (55/55)</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Cenário</th><th>Descrição</th><th>Acumulador</th><th>Sensor</th><th>Esperado</th><th>Pacotes</th><th>Como esperado</th><th>Verif. média (ms)</th></tr><tr><td>F1-A</td><td>ESP-42 legítimo</td><td>A1</td><td>virtual</td><td>ACEITO</td><td>50</td><td>50</td><td>0.85</td></tr><tr><td>F1-B</td><td>ESP-02 legítimo</td><td>A1</td><td>virtual</td><td>ACEITO</td><td>50</td><td>50</td><td>0.85</td></tr><tr><td>F3-A</td><td>ESP-42 revogado, witness antiga</td><td>A2</td><td>virtual</td><td>V03_ARITMETICA</td><td>50</td><td>50</td><td>7.73</td></tr><tr><td>F3-B</td><td>ESP-02, witness desatualizada</td><td>A2</td><td>virtual</td><td>V03_ARITMETICA</td><td>50</td><td>50</td><td>7.67</td></tr><tr><td>F3-C</td><td>ESP-02, witness atualizada</td><td>A2</td><td>virtual</td><td>ACEITO</td><td>50</td><td>50</td><td>0.78</td></tr><tr><td>F4-A</td><td>ESP-99, sensor novo</td><td>A3</td><td>virtual</td><td>ACEITO</td><td>50</td><td>50</td><td>0.78</td></tr><tr><td>F4-B</td><td>ESP-02, witness atualizada</td><td>A3</td><td>virtual</td><td>ACEITO</td><td>50</td><td>50</td><td>0.82</td></tr><tr><td>F4-C</td><td>ESP-02, witness desatualizada</td><td>A3</td><td>virtual</td><td>V03_ARITMETICA</td><td>50</td><td>50</td><td>7.62</td></tr><tr><td>F4-D</td><td>ESP-42 revogado</td><td>A3</td><td>virtual</td><td>V03_ARITMETICA</td><td>50</td><td>50</td><td>8.27</td></tr><tr><td>física</td><td>ESP-42</td><td>A1</td><td>ESP32</td><td>ACEITO</td><td>56</td><td>56</td><td>0.95</td></tr><tr><td>física</td><td>ESP-42</td><td>A2</td><td>ESP32</td><td>V03_ARITMETICA</td><td>55</td><td>55</td><td>9.96</td></tr><tr><td>física</td><td>ESP-99</td><td>A3</td><td>ESP32</td><td>ACEITO</td><td>55</td><td>55</td><td>0.92</td></tr></table></div></details><p class=arq><a href="dinamicidade.svg">SVG</a> · <a href="dinamicidade.pdf">PDF</a></p></figure>
+<h3 id="s3">Escala</h3>
+<figure><h2>Custo das operações quando o grupo cresce</h2><p>Verificar uma prova leva o mesmo tempo com 10 ou com 1.000 sensores. O que cresce com o grupo é a manutenção: construir o acumulador e atualizar as witnesses de todos, trabalho do TMC feito offline. São operações da biblioteca, ainda com a PoE.</p><div class=r><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" font-family="Arial, Helvetica, sans-serif"><line x1="70.0" y1="262.2" x2="440.0" y2="262.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="266.2" text-anchor="end" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<line x1="70.0" y1="186.4" x2="440.0" y2="186.4" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="190.4" text-anchor="end" fill="#595959" font-size="11.5" font-weight="400" >100</text>
+<line x1="70.0" y1="110.6" x2="440.0" y2="110.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="114.6" text-anchor="end" fill="#595959" font-size="11.5" font-weight="400" >1.000</text>
+<line x1="70.0" y1="34.8" x2="440.0" y2="34.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="38.8" text-anchor="end" fill="#595959" font-size="11.5" font-weight="400" >10.000</text>
+<text x="70.0" y="302.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >10</text>
+<text x="199.3" y="302.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >50</text>
+<text x="255.0" y="302.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >100</text>
+<text x="384.3" y="302.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >500</text>
+<text x="440.0" y="302.0" text-anchor="middle" fill="#595959" font-size="11.5" font-weight="400" >1.000</text>
+<line x1="70.0" y1="285.0" x2="440.0" y2="285.0" stroke="#a8a8a8" stroke-width="1"/>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="70.0,185.9 199.3,126.8 255.0,103.3 384.3,53.6 440.0,30.5"/>
+<polygon points="65.4,181.3 74.6,181.3 74.6,190.5 65.4,190.5" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Atualizar o grupo (remoção), 10 sensores: 102 ms"/>
+<polygon points="194.7,122.2 203.9,122.2 203.9,131.4 194.7,131.4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Atualizar o grupo (remoção), 50 sensores: 612 ms"/>
+<polygon points="250.4,98.7 259.6,98.7 259.6,107.9 250.4,107.9" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Atualizar o grupo (remoção), 100 sensores: 1.247 ms"/>
+<polygon points="379.7,49.0 388.9,49.0 388.9,58.2 379.7,58.2" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Atualizar o grupo (remoção), 500 sensores: 5.657 ms"/>
+<polygon points="435.4,25.9 444.6,25.9 444.6,35.1 435.4,35.1" fill="#f47230" stroke="#fff" stroke-width="1.5" data-dica="Atualizar o grupo (remoção), 1000 sensores: 11.412 ms"/>
+<text x="452.0" y="34.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >Atualizar o grupo (remoção): 11,4 s</text>
+<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="70.0,209.9 199.3,153.0 255.0,129.6 384.3,78.0 440.0,54.5"/>
+<polygon points="70.0,203.9 75.8,214.4 64.2,214.4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Construir o acumulador, 10 sensores: 48,9 ms"/>
+<polygon points="199.3,147.0 205.1,157.5 193.6,157.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Construir o acumulador, 50 sensores: 275 ms"/>
+<polygon points="255.0,123.6 260.8,134.1 249.2,134.1" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Construir o acumulador, 100 sensores: 562 ms"/>
+<polygon points="384.3,72.0 390.1,82.5 378.6,82.5" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Construir o acumulador, 500 sensores: 2.689 ms"/>
+<polygon points="440.0,48.5 445.8,59.0 434.2,59.0" fill="#00b894" stroke="#fff" stroke-width="1.5" data-dica="Construir o acumulador, 1000 sensores: 5.496 ms"/>
+<text x="452.0" y="58.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >Construir o acumulador: 5,5 s</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="70.0,260.1 199.3,257.4 255.0,252.6 384.3,257.6 440.0,257.5"/>
+<circle cx="70.0" cy="260.1" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Verificar uma prova, 10 sensores: 10,6 ms"/>
+<circle cx="199.3" cy="257.4" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Verificar uma prova, 50 sensores: 11,6 ms"/>
+<circle cx="255.0" cy="252.6" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Verificar uma prova, 100 sensores: 13,4 ms"/>
+<circle cx="384.3" cy="257.6" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Verificar uma prova, 500 sensores: 11,5 ms"/>
+<circle cx="440.0" cy="257.5" r="5" fill="#257de0" stroke="#fff" stroke-width="1.5" data-dica="Verificar uma prova, 1000 sensores: 11,5 ms"/>
+<text x="452.0" y="261.5" text-anchor="start" fill="#191919" font-size="12.5" font-weight="400" >Verificar uma prova: 11,5 ms</text>
+<text x="255.0" y="322.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" >Sensores no grupo (escala logarítmica)</text>
+<text x="0.0" y="0.0" text-anchor="middle" fill="#595959" font-size="12" font-weight="400" transform="translate(14 148.5) rotate(-90)">Mediana (ms), escala logarítmica</text></svg></div><details><summary>Ver os números</summary><div class=t><table><tr><th>Sensores</th><th>Atualizar o grupo (remoção) (ms)</th><th>Construir o acumulador (ms)</th><th>Verificar uma prova (ms)</th></tr><tr><td>10</td><td>101.526</td><td>48.892</td><td>10.641</td></tr><tr><td>50</td><td>612.040</td><td>275.424</td><td>11.572</td></tr><tr><td>100</td><td>1247.265</td><td>561.913</td><td>13.363</td></tr><tr><td>500</td><td>5656.860</td><td>2689.209</td><td>11.480</td></tr><tr><td>1000</td><td>11411.580</td><td>5496.405</td><td>11.515</td></tr></table></div></details><p class=arq><a href="operacoes_acumulador.svg">SVG</a> · <a href="operacoes_acumulador.pdf">PDF</a></p></figure></main><div id=d></div><script>
+const d=document.getElementById('d');document.addEventListener('mousemove',e=>{const a=e.target.closest&&e.target.closest('[data-dica]');
+if(!a){d.style.display='none';return}d.textContent=a.dataset.dica;d.style.display='block';
+d.style.left=Math.max(4,Math.min(e.clientX+14,innerWidth-d.offsetWidth-8))+'px';
+d.style.top=(e.clientY+d.offsetHeight+24>innerHeight?e.clientY-d.offsetHeight-12:e.clientY+16)+'px'});
+</script></html>
